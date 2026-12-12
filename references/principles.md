@@ -23,8 +23,8 @@ Pressing a raised element visually sinks it (dark top-left wash) — that is the
 Pen-sketch icons give warmth against the precise material. Wobble is low-frequency and small; ends overshoot; closed shapes don't quite meet; a faint second stroke adds graphite texture. Deterministic seed → identical every frame.
 
 ## 5. Calm typography
-- Chinese: system font (Noto Sans CJK / Source Han). Letter-spacing 0–0.01em. Never negative.
-- Numbers: Inter with `tnum`, slight negative tracking (−0.02em) only for digits.
+- Use MiSans for body text, labels, controls, CJK and Latin. Letter-spacing 0–0.01em. Never negative.
+- Numbers: MiSans with `tnum`, slight negative tracking (−0.02em) only for digits.
 - Hierarchy through size and weight (Medium/SemiBold), not color.
 - Secondary text `ink2` is a desaturated slate, ≥ 4:1 on `bg`.
 

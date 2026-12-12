@@ -16,8 +16,16 @@ Light palettes are generated from 7 inputs by `lightPalette()` (see `compose/the
 Derived (light): `glass = bg`, `glass2 = lerp(bg, white, .10)`, `hi = white`, `line = lerp(bg, shadow, .32)`, `track = lerp(bg, shadow, .10)`, `soft = lerp(bg, accent, .12)`, `soft2 = lerp(bg, acc2, .14)`, `scrim = ink·0.3 black @ 32%`, `on = white`.
 Computed helpers: `brush = linearGradient(accent, acc2)` (diagonal), `hBrush` (horizontal), `mid = lerp(accent, acc2, .35)` for single-color accents (selected text), `faceHi = lerp(glass, white, .42)`, `faceLo = lerp(glass, shadow, .05)`.
 
-### Dark — 曜石 Obsidian (`OBSIDIAN`)
-`bg/glass #262A33`, `glass2 #2B303A`, `hi #353B47` (light shadow is a *lighter gray*, not white), `shadow #14171D`, `ink #E8EBF3`, `ink2 #9AA2B6`, `accent #7E95FF`, `acc2 #B79CFF`, `track #22262E`, `line #363C48`, `soft #323B57`, `soft2 #3A3452`, `scrim #990C0E12`.
+### Dark mode
+
+| Theme | bg | shadow | ink | ink2 | accent | acc2 |
+|---|---|---|---|---|---|---|
+| 铂雾 Platinum | `#262A33` | `#14171D` | `#E8EBF3` | `#A4ADC2` | `#849CFF` | `#BEA6FF` |
+| 月岩 Moonstone | `#2B2836` | `#17151F` | `#F0ECFA` | `#BAB0CE` | `#AB96FF` | `#E99EDB` |
+| 香槟 Champagne | `#302A25` | `#171310` | `#FBF0E3` | `#C6B7A9` | `#E8B479` | `#F59F85` |
+| 烟玫 Rose | `#32272E` | `#191319` | `#F9EBF2` | `#C9ADBC` | `#F38DB3` | `#FFB9A4` |
+
+Keep palette and display mode independent. Switching modes retains the hue. Switching palettes retains the mode. Derive dark surfaces from each row using `glass = bg`, `glass2 = lerp(bg, ink, .035)`, `hi = line = lerp(bg, ink, .09)`, `track = lerp(bg, shadow, .22)`. Tint soft surfaces with 16% of each accent. Use `bg` for text and icons on bright gradients and `#860F1420` (ARGB) for the modal scrim.
 
 Fixed: amber `#D2A26C` (notices / needs-review), danger `#B4566A` light / `#E6A3AE` dark (irreversible actions only).
 
@@ -59,7 +67,7 @@ Buttons 48 / 40 · chip 36 · segmented 46 · switch 52×32 (knob 28) · icon ti
 | label | 13/20 | Medium |
 | caption / badge / tab | 12/18 | Normal / Medium |
 | button / small | 15 / 14 | Medium |
-Letter-spacing 0.01em for CJK. Numbers: Inter, `tnum`, −0.02em, sizes 52/44/34/28/22/19/14/12, Medium.
+Letter-spacing 0.01em for CJK. Use MiSans for all text. Numbers: MiSans, `tnum`, −0.02em, sizes 52/44/34/28/22/19/14/12, Medium.
 
 ## Motion
 Easing `CubicBezier(0.2, 0.8, 0.2, 1)`. press 140 · spring/move 220 · soft (sheet, ring, expand) 280 · color 700 · switch 180–200 · nav well 200. Press scale ≤ 0.985 plus sink overlay.

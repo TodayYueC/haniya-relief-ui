@@ -49,7 +49,7 @@ fun UserAvatar(
                 Text(
                     name.trim().take(1).ifBlank { "H" },
                     style = ReliefTheme.type.title.copy(fontSize = (size.value * 0.38f).sp),
-                    color = Color.White,
+                    color = ReliefTheme.colors.on,
                 )
             }
         }

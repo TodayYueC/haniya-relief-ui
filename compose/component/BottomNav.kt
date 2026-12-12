@@ -89,6 +89,6 @@ fun GlassBottomNav(
                 .pressable(onClick = onQuickRecord, pressedScale = 0.96f, onClickLabel = "快速记录")
                 .semantics { contentDescription = quickLabel },
             contentAlignment = Alignment.Center,
-        ) { HIcon("plus", size = 26.dp, tint = Color.White) }
+        ) { HIcon("plus", size = 26.dp, tint = c.on) }
     }
 }

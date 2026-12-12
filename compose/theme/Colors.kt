@@ -79,10 +79,29 @@ private fun lightPalette(
     scrim = lerp(ink, Color.Black, .3f).copy(alpha = .32f), isDark = false,
 )
 
-/** 五套调色板：四套浅色 + 一套深色。 */
-enum class ReliefPalette(val label: String, val isDark: Boolean) {
-    PLATINUM("铂雾", false), MOONSTONE("月岩", false), CHAMPAGNE("香槟", false), ROSE("烟玫", false), OBSIDIAN("曜石", true),
+/** Palette and display mode are persisted independently. */
+enum class ReliefPalette(val label: String) {
+    PLATINUM("铂雾"), MOONSTONE("月岩"), CHAMPAGNE("香槟"), ROSE("烟玫");
+
+    companion object {
+        fun restore(name: String?, dark: Boolean? = null): Pair<ReliefPalette, Boolean> {
+            val palette = entries.firstOrNull { it.name == name } ?: PLATINUM
+            return palette to (dark ?: (name == "OBSIDIAN"))
+        }
+    }
 }
+
+private fun darkPalette(
+    bg: Color, shadow: Color, ink: Color, ink2: Color, accent: Color, acc2: Color,
+) = ReliefColors(
+    bg = bg, o1 = accent, o2 = lerp(bg, acc2, .16f), o3 = lerp(bg, accent, .16f),
+    ink = ink, ink2 = ink2, glass = bg, glass2 = lerp(bg, ink, .035f),
+    stroke = White.copy(alpha = .08f), line = lerp(bg, ink, .09f),
+    hi = lerp(bg, ink, .09f), sheen = White.copy(alpha = .06f), shadow = shadow,
+    accent = accent, on = bg, soft = lerp(bg, accent, .16f),
+    acc2 = acc2, soft2 = lerp(bg, acc2, .16f), track = lerp(bg, shadow, .22f),
+    scrim = Color(0x860F1420), isDark = true,
+)
 
 object ReliefPalettes {
     /** 铂雾（默认）：冷调珍珠灰 × 长春花蓝 → 薰衣草紫。 */
@@ -113,25 +132,30 @@ object ReliefPalettes {
         accent = Color(0xFFC77391), acc2 = Color(0xFFE6A59A), swatch = Color(0xFFEDCBD6),
     )
 
-    /** 曜石：深石墨暗面浮雕 × 冰蓝 → 星紫。 */
-    val Obsidian = ReliefColors(
-        bg = Color(0xFF262A33), o1 = Color(0xFF7E95FF), o2 = Color(0xFF3A3550), o3 = Color(0xFF2E3A52),
-        ink = Color(0xFFE8EBF3), ink2 = Color(0xFF9AA2B6),
-        glass = Color(0xFF262A33), glass2 = Color(0xFF2B303A),
-        stroke = Color(0x14FFFFFF), line = Color(0xFF363C48),
-        hi = Color(0xFF353B47), sheen = Color(0x0FFFFFFF), shadow = Color(0xFF14171D),
-        accent = Color(0xFF7E95FF), on = Color.White, soft = Color(0xFF323B57),
-        acc2 = Color(0xFFB79CFF), soft2 = Color(0xFF3A3452), track = Color(0xFF22262E),
-        scrim = Color(0x990C0E12), isDark = true,
+    val PlatinumDark = darkPalette(
+        Color(0xFF262A33), Color(0xFF14171D), Color(0xFFE8EBF3),
+        Color(0xFFA4ADC2), Color(0xFF849CFF), Color(0xFFBEA6FF),
+    )
+    val MoonstoneDark = darkPalette(
+        Color(0xFF2B2836), Color(0xFF17151F), Color(0xFFF0ECFA),
+        Color(0xFFBAB0CE), Color(0xFFAB96FF), Color(0xFFE99EDB),
+    )
+    val ChampagneDark = darkPalette(
+        Color(0xFF302A25), Color(0xFF171310), Color(0xFFFBF0E3),
+        Color(0xFFC6B7A9), Color(0xFFE8B479), Color(0xFFF59F85),
+    )
+    val RoseDark = darkPalette(
+        Color(0xFF32272E), Color(0xFF191319), Color(0xFFF9EBF2),
+        Color(0xFFC9ADBC), Color(0xFFF38DB3), Color(0xFFFFB9A4),
     )
 
-    fun of(theme: ReliefPalette): ReliefColors = when (theme) {
-        ReliefPalette.PLATINUM -> Platinum
-        ReliefPalette.MOONSTONE -> Moonstone
-        ReliefPalette.CHAMPAGNE -> Champagne
-        ReliefPalette.ROSE -> Rose
-        ReliefPalette.OBSIDIAN -> Obsidian
+    fun of(theme: ReliefPalette, dark: Boolean = false): ReliefColors = when (theme) {
+        ReliefPalette.PLATINUM -> if (dark) PlatinumDark else Platinum
+        ReliefPalette.MOONSTONE -> if (dark) MoonstoneDark else Moonstone
+        ReliefPalette.CHAMPAGNE -> if (dark) ChampagneDark else Champagne
+        ReliefPalette.ROSE -> if (dark) RoseDark else Rose
     }
 
-    fun swatch(theme: ReliefPalette): Pair<Color, Color> = of(theme).let { it.accent to it.acc2 }
+    fun swatch(theme: ReliefPalette, dark: Boolean = false): Pair<Color, Color> =
+        of(theme, dark).let { it.accent to it.acc2 }
 }

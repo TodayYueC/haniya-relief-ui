@@ -1,6 +1,5 @@
 package com.example.relief.theme
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.LocalContentColor
@@ -9,18 +8,32 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.material3.LocalTextStyle
 
 val LocalReliefColors = staticCompositionLocalOf { ReliefPalettes.Platinum }
 val LocalReliefType = staticCompositionLocalOf { ReliefType() }
-
-
-
+private val miSansTypography = androidx.compose.material3.Typography().run {
+    androidx.compose.material3.Typography(
+        displayLarge = displayLarge.copy(fontFamily = MiSansFamily),
+        displayMedium = displayMedium.copy(fontFamily = MiSansFamily),
+        displaySmall = displaySmall.copy(fontFamily = MiSansFamily),
+        headlineLarge = headlineLarge.copy(fontFamily = MiSansFamily),
+        headlineMedium = headlineMedium.copy(fontFamily = MiSansFamily),
+        headlineSmall = headlineSmall.copy(fontFamily = MiSansFamily),
+        titleLarge = titleLarge.copy(fontFamily = MiSansFamily),
+        titleMedium = titleMedium.copy(fontFamily = MiSansFamily),
+        titleSmall = titleSmall.copy(fontFamily = MiSansFamily),
+        bodyLarge = bodyLarge.copy(fontFamily = MiSansFamily),
+        bodyMedium = bodyMedium.copy(fontFamily = MiSansFamily),
+        bodySmall = bodySmall.copy(fontFamily = MiSansFamily),
+        labelLarge = labelLarge.copy(fontFamily = MiSansFamily),
+        labelMedium = labelMedium.copy(fontFamily = MiSansFamily),
+        labelSmall = labelSmall.copy(fontFamily = MiSansFamily),
+    )
+}
 
 object ReliefTheme {
     val colors: ReliefColors @Composable get() = LocalReliefColors.current
@@ -32,9 +45,10 @@ object ReliefTheme {
 fun ReliefTheme(
     theme: ReliefPalette = ReliefPalette.PLATINUM,
     reducedMotion: Boolean = rememberSystemReducedMotion(),
+    dark: Boolean = androidx.compose.foundation.isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    val t = ReliefPalettes.of(theme)
+    val t = ReliefPalettes.of(theme, dark)
     val colors = t
     val scheme = (if (t.isDark) darkColorScheme() else lightColorScheme()).copy(
         primary = colors.accent, onPrimary = colors.on,
@@ -52,7 +66,7 @@ fun ReliefTheme(
         error = colors.danger, onError = Color.White, scrim = colors.scrim,
     )
     val type = ReliefType()
-    MaterialTheme(colorScheme = scheme) {
+    MaterialTheme(colorScheme = scheme, typography = miSansTypography) {
         CompositionLocalProvider(
             LocalReliefColors provides colors,
             LocalReliefType provides type,

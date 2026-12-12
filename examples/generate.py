@@ -7,7 +7,7 @@ os.makedirs(OUT, exist_ok=True)
 LIGHT = dict(bg='#E6EAF1', face_hi='#F1F3F7', face_lo='#E2E6EE', hi='#FFFFFF', hi_a=.95, sh='#A9B5C9', sh_a=.55,
              ink='#2F3648', ink2='#6F7890', acc='#6A86F2', acc2='#AA8CF0', track='#E1E5EC', in_hi_a=1.0, in_sh_a=.62, glow=.42)
 DARK = dict(bg='#262A33', face_hi='#292D36', face_lo='#23272F', hi='#30353F', hi_a=.6, sh='#14171D', sh_a=.8,
-            ink='#E8EBF3', ink2='#9AA2B6', acc='#7E95FF', acc2='#B79CFF', track='#22262E', in_hi_a=.25, in_sh_a=.9, glow=.4, dark=True)
+            ink='#E8EBF3', ink2='#A4ADC2', acc='#849CFF', acc2='#BEA6FF', track='#22262E', in_hi_a=.25, in_sh_a=.9, glow=.4, dark=True)
 
 
 def defs(c):
@@ -104,11 +104,11 @@ def ring(cx, cy, r, sw, p, c):
 def dashboard(c, name):
     DARK_MODE[0] = bool(c.get('dark'))
     W, H = 390, 844
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">', defs(c),
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="MiSans">', defs(c),
          f'<rect width="{W}" height="{H}" fill="{c["bg"]}"/>']
     # header
     o.append(raised(20, 54, 48, 48, 24, 't'))
-    o.append(f'<circle cx="44" cy="78" r="20" fill="url(#g)"/>' + text(44, 85, 'A', 18, c, '#fff', 600, 'middle'))
+    o.append(f'<circle cx="44" cy="78" r="20" fill="url(#g)"/>' + text(44, 85, 'A', 18, c, c['bg'] if c.get('dark') else '#fff', 600, 'middle'))
     o.append(text(82, 72, 'Saturday, 14 November', 12, c, c['ink2'], 400))
     o.append(text(82, 94, 'Good morning, Alex', 19, c, None, 600))
     o.append(raised(326, 58, 44, 44, 22, 't') + icon('bell', 336, 68, 24, c['ink']))
@@ -156,11 +156,11 @@ def dashboard(c, name):
 def components(c, name):
     DARK_MODE[0] = bool(c.get('dark'))
     W, H = 390, 640
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">', defs(c),
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="MiSans">', defs(c),
          f'<rect width="{W}" height="{H}" fill="{c["bg"]}"/>']
     o.append(text(20, 44, 'Components', 24, c, None, 650))
     # buttons
-    o.append(glaze(20, 66, 168, 48, 24) + text(104, 96, 'Continue', 15, c, '#fff', 600, 'middle'))
+    o.append(glaze(20, 66, 168, 48, 24) + text(104, 96, 'Continue', 15, c, c['bg'] if c.get('dark') else '#fff', 600, 'middle'))
     o.append(raised(204, 66, 166, 48, 24, 't') + text(287, 96, 'Later', 15, c, None, 500, 'middle'))
     # chips
     o.append(raised(20, 136, 96, 36, 18, 't') + text(68, 159, 'Daily', 13, c, None, 500, 'middle'))
@@ -184,7 +184,7 @@ def components(c, name):
     for i, l in enumerate(['1', '2', '3', '4', '5']):
         x = 20 + i * 72
         if i == 2:
-            o.append(glaze(x, 420, 62, 42, 12) + text(x + 31, 446, l, 14, c, '#fff', 600, 'middle'))
+            o.append(glaze(x, 420, 62, 42, 12) + text(x + 31, 446, l, 14, c, c['bg'] if c.get('dark') else '#fff', 600, 'middle'))
         else:
             o.append(raised(x, 420, 62, 42, 12, 't') + text(x + 31, 446, l, 14, c, None, 500, 'middle'))
     # icon tiles

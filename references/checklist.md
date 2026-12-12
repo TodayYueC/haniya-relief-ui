@@ -13,11 +13,13 @@ Take real device screenshots of your app (light, dark, and one long-word languag
 - [ ] Gradient appears only on primary action, FAB, checks, progress, selected icon/line icons.
 - [ ] Icon tiles are ceramic (same color), not gradient-filled.
 - [ ] No red or alarm colors for normal data; danger only for irreversible actions.
-- [ ] Dark theme uses lighter-gray highlight shadows, not white.
+- [ ] Each of the four palettes has a dedicated dark variant. Changing mode preserves the selected hue.
+- [ ] Hover, press and keyboard focus use the same shape as the control.
+- [ ] All text uses MiSans. Verify input fields, dialogs, translated labels and numbers.
 
 **Icons & type**
 - [ ] All icons come from the hand-drawn set; none filled; none flicker on recomposition.
-- [ ] Numbers use Inter tabular figures; Chinese has no negative tracking.
+- [ ] Numbers use MiSans tabular figures; Chinese has no negative tracking.
 - [ ] Secondary text is readable (≥ 4:1).
 
 **Layout & motion**

@@ -170,7 +170,7 @@ object I18n {
                     runCatching { tpl += Template(Regex(pattern), dst, literal) }
                 } else {
                     exact[src] = dst
-                    // 「 · 夜间曜石」这类拼接片段：拆段后也能按去掉前缀/空白的形式命中。
+                    // 「 · 深色烟玫」这类拼接片段：拆段后也能按去掉前缀/空白的形式命中。
                     val bare = src.trim().removePrefix("·").trim()
                     if (bare != src && bare.isNotEmpty()) exact.putIfAbsent(bare, dst.trim().removePrefix("·").trim())
                 }

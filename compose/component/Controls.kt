@@ -160,7 +160,7 @@ fun CheckCircle(checked: Boolean, onClick: (() -> Unit)?, modifier: Modifier = M
             },
         contentAlignment = Alignment.Center,
     ) {
-        if (checked) HIcon("check", Modifier.scale(s), size = size * 0.64f, tint = Color.White)
+        if (checked) HIcon("check", Modifier.scale(s), size = size * 0.64f, tint = c.on)
     }
 }
 

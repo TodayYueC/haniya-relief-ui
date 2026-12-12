@@ -1,6 +1,6 @@
 ---
 name: haniya-relief-ui
-description: A general-purpose "soft relief" visual language for apps — realistic neumorphism (same-color raised surfaces with dual soft shadows, pressed-in inset wells), a two-stop accent gradient used sparingly, procedurally hand-drawn pen icons, calm CJK-friendly typography, five palettes incl. a dark one, and runtime multi-language UI. Use when designing, building or restyling any app (Android/Jetpack Compose first; CSS, SwiftUI, Flutter recipes included) that should follow this unified style, or when asked for "浮雕 / 新拟态 / 柔光浮雕 / 写实浮雕 / neumorphic / soft UI", hand-drawn line icons, or "keep our relief design language".
+description: A general-purpose "soft relief" visual language for apps — realistic neumorphism (same-color raised surfaces with dual soft shadows, pressed-in inset wells), a two-stop accent gradient used sparingly, procedurally hand-drawn pen icons, calm CJK-friendly typography, four palettes each with light and dark modes, and runtime multi-language UI. Use when designing, building or restyling any app (Android/Jetpack Compose first; CSS, SwiftUI, Flutter recipes included) that should follow this unified style, or when asked for "浮雕 / 新拟态 / 柔光浮雕 / 写实浮雕 / neumorphic / soft UI", hand-drawn line icons, or "keep our relief design language".
 ---
 
 # Haniya Relief UI
@@ -29,7 +29,7 @@ Visual reference: `examples/` (generic mockups generated from the tokens).
 4. **Icon tiles are ceramic.** Same-color raised rounded squares; the line icon carries the color, not the tile.
 5. **No hard borders, no flat divider lines.** Separators are engraved (shade line + highlight line).
 6. **Hand-drawn pen icons** — low wobble, overshooting ends, loops that don't quite close, a faint second stroke — deterministic, never animated.
-7. **Quiet type.** System CJK font for Chinese/Japanese/Korean, Inter with tabular figures for numbers; no negative tracking on CJK.
+7. **Quiet type.** Use MiSans for all text, including controls, CJK, Latin and numbers. Use tabular figures for numbers; no negative tracking on CJK.
 8. **Short, calm motion.** 140–280 ms with one standard easing; no bounce, no ambient animation; honor reduced motion.
 9. **Generous space.** 20dp gutters, 18–20dp gaps, 18dp card padding, 26dp card corners; leave room for shadows.
 10. **Gentle tone.** No alarm red for ordinary data, no shaming copy; a danger color exists only for irreversible actions.
@@ -44,7 +44,7 @@ compose/icon/       ReliefIcons.kt (hand-drawn engine + 24×24 path table)
 compose/i18n/       I18n.kt (runtime translation), i18n_extract.py
 ```
 
-Wrap the app in `ReliefTheme(ReliefPalette.PLATINUM) { … }`, build only from these primitives, and derive any new primitive from `glass()` / `insetSurface()` / `gradientSurface()` instead of inventing a new look. Requirements are listed in `README.md`.
+Wrap the app in `ReliefTheme(ReliefPalette.PLATINUM) { … }`, build only from these primitives, and derive any new primitive from `glass()` / `insetSurface()` / `gradientSurface()` instead of inventing a new look. Keep palette and dark mode as separate settings. Use AppearancePicker to edit them and preserve the control shape on hover, press and keyboard focus. Requirements are listed in `README.md`.
 
 ## Other platforms
 
